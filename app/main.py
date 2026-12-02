@@ -37,7 +37,7 @@ class Dog(Animal):
 
 
 def feed_animals(list_of_animals: list[Animal]) -> int:
-    food_points = 0
+    # food_points = 0
     # for animal in list_of_animals:
     #     food_points += animal.feed()
     # return food_points
