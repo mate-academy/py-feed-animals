@@ -20,8 +20,7 @@ class Animal:
         if not self.is_hungry:
             return 0
 
-        if self.appetite > 0:
-            print(f"Eating {self.appetite} food points...")
+        print(f"Eating {self.appetite} food points...")
 
         self.is_hungry = False
 
