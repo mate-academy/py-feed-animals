@@ -7,7 +7,7 @@ class Animal:
         self.appetite = appetite
         self.is_hungry = is_hungry
 
-    def print_name(self) -> str:
+    def print_name(self) -> None:
         print(f"Hello, I'm {self.name}")
 
     def feed(self) -> str | int:
@@ -15,8 +15,7 @@ class Animal:
             print(f"Eating {self.appetite} food points...")
             self.is_hungry = False
             return self.appetite
-        else:
-            return 0
+        return 0
 
 
 class Cat(Animal):
@@ -38,9 +37,8 @@ class Dog(Animal):
 
 
 def feed_animals(list_animals: list[Animal]) -> int:
-    food = 0
-    for animal in list_animals:
-        if animal.is_hungry:
-            animal.feed()
-            food += animal.appetite
-    return food
+    return sum(
+        animal.feed()
+        for animal in list_animals
+        if animal.is_hungry
+    )
