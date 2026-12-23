@@ -51,8 +51,4 @@ class Dog(Animal):
 
 
 def feed_animals(feed_list: list) -> int:
-    feed_need = 0
-    for animal in feed_list:
-        food_eaten = Animal.feed(animal)
-        feed_need += food_eaten
-    return feed_need
+    return sum(animal.feed() for animal in feed_list)
