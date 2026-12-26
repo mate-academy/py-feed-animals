@@ -1,24 +1,43 @@
 class Animal:
-    def __init__(self, is_hungry: bool, name: str) -> None:
-        self.is_hungry = is_hungry
+    def __init__(
+        self, name: str, appetite: int, is_hungry: bool = True
+    ) -> None:
         self.name = name
+        self.appetite = appetite
+        self.is_hungry = is_hungry
+
+    def print_name(self) -> None:
+        print(f"Hello, I'm {self.name}!")
 
     def feed(self) -> int:
         if self.is_hungry:
             self.is_hungry = False
-            print(f"{self.name} is fed")
-            return 1
+            print(
+                f"Eating {self.appetite} "
+                "food points..."
+            )
+            return self.appetite
         return 0
 
 
 class Dog(Animal):
+    def __init__(
+        self, name: str, is_hungry: bool = True
+    ) -> None:
+        super().__init__(name, 7, is_hungry)
+
     def bring_slippers(self) -> None:
-        print(f"Dog {self.name} brings slippers")
+        print("The slippers delivered!")
 
 
 class Cat(Animal):
+    def __init__(
+        self, name: str, is_hungry: bool = True
+    ) -> None:
+        super().__init__(name, 3, is_hungry)
+
     def catch_mouse(self) -> None:
-        print(f"Cat {self.name} catches a mouse")
+        print("The hunt began!")
 
 
 def feed_animals(animals: list) -> int:
